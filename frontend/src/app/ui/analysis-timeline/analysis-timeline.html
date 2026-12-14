@@ -1,0 +1,41 @@
+<div class="header">
+    <span class="count">{{ doneCount() }} / {{ steps().length }} étapes</span>
+    @if (elapsed() !== null) {
+    <span class="elapsed" aria-hidden="true">{{ elapsed() }} s</span>
+    }
+</div>
+
+<div class="bar" role="progressbar" aria-label="Progression de l'analyse" aria-valuemin="0"
+    [attr.aria-valuemax]="steps().length" [attr.aria-valuenow]="doneCount()">
+    <span [style.width.%]="percent()"></span>
+</div>
+
+<ol class="timeline">
+    @for (step of steps(); track step.id; let last = $last) {
+    <li class="item" [attr.data-state]="step.state" [attr.aria-current]="step.state === 'running' ? 'step' : null">
+        <span class="rail" aria-hidden="true">
+            <span class="dot">
+                @switch (step.state) {
+                @case ('done') { ✓ }
+                @case ('failed') { ✗ }
+                @case ('skipped') { – }
+                @case ('running') { <span class="spinner"></span> }
+                }
+            </span>
+            @if (!last) {
+            <span class="line"></span>
+            }
+        </span>
+
+        <span class="content">
+            <span class="text">
+                <span class="label">{{ step.label }}</span>
+                @if (step.description) {
+                <span class="desc">{{ step.description }}</span>
+                }
+            </span>
+            <span class="status">{{ statusLabel(step.state) }}</span>
+        </span>
+    </li>
+    }
+</ol>

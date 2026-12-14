@@ -1,0 +1,121 @@
+<section class="expenses-dashboard">
+    <div class="dashboard-toolbar">
+        <div class="filter-group">
+            <label class="input-field">
+                <span class="label-text">Mois</span>
+                <input type="month" [value]="facade.month()" (change)="onMonthChange($event)" />
+            </label>
+
+            <label class="input-field">
+                <span class="label-text">Catégorie</span>
+                <div class="select-wrapper">
+                    <select (change)="onCategoryChange($event)">
+                        <option value="" [selected]="facade.category() === ''">Toutes les catégories</option>
+                        @for (category of categories; track category) {
+                        <option [value]="category" [selected]="category === facade.category()">{{ category }}</option>
+                        }
+                    </select>
+                </div>
+            </label>
+        </div>
+
+        <button type="button" class="btn-secondary" (click)="facade.reload()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                <path d="M21 3v5h-5" />
+            </svg>
+            Actualiser
+        </button>
+    </div>
+
+    @if (facade.isLoading()) {
+    <div class="state-container" role="status">
+        <div class="spinner"></div>
+        <p>Chargement des dépenses…</p>
+    </div>
+    } @else if (facade.error()) {
+    <div class="error-message" role="alert">
+        <div class="error-icon">⚠️</div>
+        <div class="error-content">
+            <strong>Impossible de charger les dépenses.</strong>
+            <p>Vérifie que le backend est bien démarré.</p>
+        </div>
+        <button type="button" class="btn-primary" (click)="facade.reload()">
+            Réessayer
+        </button>
+    </div>
+    } @else {
+    <div class="summary-grid">
+        <article class="summary-card accent-primary">
+            <div class="card-icon">💶</div>
+            <div class="card-info">
+                <span>Total</span>
+                <strong>{{ facade.summary()?.total ?? 0 | currency:'EUR':'symbol':'1.2-2':'fr-FR' }}</strong>
+            </div>
+        </article>
+
+        <article class="summary-card">
+            <div class="card-icon">📊</div>
+            <div class="card-info">
+                <span>Nombre de dépenses</span>
+                <strong>{{ facade.summary()?.count ?? 0 }}</strong>
+            </div>
+        </article>
+
+        <article class="summary-card">
+            <div class="card-icon">📈</div>
+            <div class="card-info">
+                <span>Dépense moyenne</span>
+                <strong>{{ facade.summary()?.average ?? 0 | currency:'EUR':'symbol':'1.2-2':'fr-FR' }}</strong>
+            </div>
+        </article>
+    </div>
+
+    <section class="expenses-list">
+        <div class="list-header">
+            <h2>Dernières dépenses</h2>
+            <span class="badge-count">{{ facade.expenses().length }} entrées</span>
+        </div>
+
+        @if (facade.expenses().length === 0) {
+        <div class="empty-state">
+            <p>Aucune dépense trouvée pour ces critères.</p>
+        </div>
+        } @else {
+        <div class="expense-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Dépense</th>
+                        <th scope="col">Catégorie</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Paiement</th>
+                        <th scope="col" class="text-right">Montant</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (expense of facade.expenses(); track expense.id) {
+                    <tr>
+                        <td class="expense-label">
+                            <strong>{{ expense.label }}</strong>
+                        </td>
+                        <td>
+                            <span class="category-badge">{{ expense.category }}</span>
+                        </td>
+                        <td class="text-muted">{{ expense.date | date:'dd/MM/yyyy' }}</td>
+                        <td>
+                            <span class="payment-badge">{{ expense.paymentMethod }}</span>
+                        </td>
+                        <td class="amount text-right">
+                            {{ expense.amount | currency:'EUR':'symbol':'1.2-2':'fr-FR' }}
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+    </section>
+    }
+</section>

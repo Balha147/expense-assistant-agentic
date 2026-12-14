@@ -1,0 +1,123 @@
+.charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.chart-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    padding: 1.15rem 1.3rem;
+    box-shadow: 0 1px 3px rgb(15 23 42 / 0.04), 0 1px 2px rgb(15 23 42 / 0.03);
+    transition: border-color 0.15s ease;
+
+    &:hover {
+        border-color: #cbd5e1;
+    }
+
+    &.wide {
+        grid-column: 1 / -1;
+    }
+}
+
+.chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+
+    h2 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: #0f172a;
+    }
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+
+    label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: #475569;
+    }
+
+    select {
+        height: 2rem;
+        padding: 0 0.6rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.5rem;
+        background: #f8fafc;
+        color: #0f172a;
+        font-size: 0.82rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+
+        &:hover {
+            background: #ffffff;
+            border-color: #94a3b8;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #4f46e5;
+            outline-offset: 1px;
+        }
+    }
+}
+
+// Hauteur fixe obligatoire : Chart.js (maintainAspectRatio: false) s'adapte à son conteneur.
+.canvas-wrapper {
+    position: relative;
+    height: 300px;
+}
+
+.muted,
+.hint {
+    color: #64748b;
+    font-size: 0.82rem;
+}
+
+.muted {
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.45rem;
+    background: #f1f5f9;
+    color: #475569;
+    font-weight: 500;
+}
+
+.hint {
+    margin: 0.65rem 0 0;
+    padding: 0.45rem 0.7rem;
+    border-radius: 0.5rem;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+}
+
+.state {
+    margin: 1.5rem 0;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    color: #64748b;
+    background: #f8fafc;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+
+    &.error {
+        color: #991b1b;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+    }
+}

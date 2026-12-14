@@ -1,0 +1,38 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "author": "Hedi Basly",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "test:agent": "tsx --env-file=.env src/tests/expense-agent.test.ts",
+    "test:workflow": "tsx --env-file=.env src/tests/expense-analysis-workflow.test.ts",
+    "dev": "node --env-file=.env --import tsx --watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ag-ui/client": "^1.0.3",
+    "@ag-ui/core": "^1.0.3",
+    "@ag-ui/mastra": "^2.0.1",
+    "@copilotkit/runtime": "^1.82.0",
+    "@hono/node-server": "^1.19.17",
+    "@mastra/client-js": "^1.56.0",
+    "@mastra/core": "^1.79.0",
+    "@mastra/hono": "^1.7.21",
+    "@mastra/memory": "^1.39.0",
+    "dotenv": "^18.0.9",
+    "hono": "^4.13.14",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "@ag-ui/client": "$@ag-ui/client",
+    "@ag-ui/core": "$@ag-ui/core"
+  }
+}

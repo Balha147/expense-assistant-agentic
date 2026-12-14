@@ -1,0 +1,94 @@
+:host {
+    display: block;
+}
+
+.panel {
+    --pp-surface: #ffffff;
+    --pp-border: #e2e8f0;
+    --pp-text: #0f172a;
+    --pp-muted: #64748b;
+    --pp-error: #b91c1c;
+    // La timeline dessine ses pastilles avec ce fond : il doit être celui du panneau.
+    --tl-surface: var(--pp-surface);
+
+    box-sizing: border-box;
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--pp-border);
+    border-radius: 18px;
+    background: var(--pp-surface);
+    color: var(--pp-text);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px rgb(15 23 42 / 0.08);
+    animation: panel-in 240ms ease-out;
+
+    &[data-status='failed'] {
+        border-color: var(--pp-error);
+
+        .current {
+            color: var(--pp-error);
+        }
+    }
+}
+
+.head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+h2 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.current {
+    margin: 0.15rem 0 0;
+    font-size: 0.9rem;
+    color: var(--pp-muted);
+}
+
+.close {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--pp-border);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+
+    &:hover {
+        background: rgb(100 116 139 / 0.12);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .panel {
+        --pp-surface: #1e293b;
+        --pp-border: #334155;
+        --pp-text: #f1f5f9;
+        --pp-muted: #94a3b8;
+        --pp-error: #fca5a5;
+        box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+    }
+}
+
+@keyframes panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel {
+        animation: none;
+    }
+}

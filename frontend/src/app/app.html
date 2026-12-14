@@ -1,0 +1,32 @@
+<div class="app-layout">
+  <main class="main-content">
+    <header class="app-header">
+      <div class="header-badge">SMART FINANCE</div>
+      <h1>Expense Assistant</h1>
+      <p class="subtitle">
+        Comprends tes dépenses et prends de meilleures décisions.
+      </p>
+    </header>
+
+    <!-- Progression de l'analyse IA : visible sur toutes les pages, hors du chat. -->
+    <app-analysis-progress-panel />
+
+    <section class="dashboard-content">
+      <router-outlet />
+    </section>
+  </main>
+
+  <aside class="chat-sidebar">
+    <div class="chat-header">
+      <div class="chat-title">
+        <span class="status-dot"></span>
+        <h2>Assistant IA</h2>
+      </div>
+      <p>Posez vos questions sur vos dépenses</p>
+    </div>
+
+    <div class="chat-container">
+      <copilot-chat agentId="expenseAgent" />
+    </div>
+  </aside>
+</div>

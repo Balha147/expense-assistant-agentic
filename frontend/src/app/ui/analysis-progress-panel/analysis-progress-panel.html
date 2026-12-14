@@ -1,0 +1,18 @@
+@if (progress.status() !== 'idle') {
+<section class="panel" [attr.data-status]="progress.status()" aria-label="Progression de l'analyse IA">
+    <header class="head">
+        <div class="titles">
+            <h2>{{ progress.title() }}</h2>
+            <!-- Ne change qu'à chaque étape : le chrono est masqué aux lecteurs d'écran. -->
+            <p class="current" role="status">{{ subtitle() }}</p>
+        </div>
+
+        @if (progress.status() !== 'running') {
+        <button type="button" class="close" (click)="progress.dismiss()">Fermer</button>
+        }
+    </header>
+
+    <app-analysis-timeline [steps]="progress.pipeline()"
+        [elapsed]="progress.status() === 'running' ? progress.elapsed() : null" />
+</section>
+}

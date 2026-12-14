@@ -1,0 +1,15 @@
+@if (ready()) {
+<div class="report-card">
+    <a2ui-v09-surface [surfaceId]="surfaceId" />
+</div>
+} @else if (failed()) {
+<div class="report-card state error" role="alert">
+    <strong>L'analyse n'a pas pu être générée.</strong>
+    <span>Réessaie dans un instant.</span>
+</div>
+} @else {
+<div class="report-card state" role="status">
+    <strong>Analyse de {{ monthText() }} en cours…</strong>
+    <span>Suis les étapes en haut du tableau de bord.</span>
+</div>
+}

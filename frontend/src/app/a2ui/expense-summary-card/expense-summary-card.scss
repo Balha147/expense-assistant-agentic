@@ -1,0 +1,87 @@
+:host {
+    display: block;
+    width: 100%;
+    margin-block: 0.75rem;
+}
+
+.expense-card {
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
+    animation: card-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.skeleton {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 3.5rem;
+    padding: 1.05rem 1.35rem;
+    color: var(--ec-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    background:
+        linear-gradient(110deg,
+            transparent 25%,
+            var(--ec-tile-shine) 45%,
+            var(--ec-tile) 55%,
+            transparent 75%),
+        var(--ec-surface);
+    background-size: 220% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+}
+
+.skeleton::before {
+    content: "";
+    flex: 0 0 0.6rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    background: var(--ec-tile);
+    border: 1px solid var(--ec-border);
+}
+
+.error {
+    background:
+        linear-gradient(var(--ec-danger-bg), var(--ec-danger-bg)),
+        var(--ec-surface);
+    border-color: var(--ec-danger-border);
+    color: var(--ec-danger);
+    animation: none;
+}
+
+.error::before {
+    background: var(--ec-danger);
+    border-color: transparent;
+}
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 100% 0;
+    }
+
+    100% {
+        background-position: -100% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .expense-card,
+    .skeleton {
+        animation: none;
+    }
+}

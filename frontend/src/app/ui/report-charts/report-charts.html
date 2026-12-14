@@ -1,0 +1,86 @@
+<section class="charts" aria-label="Graphiques du rapport">
+    <!-- 1. Évolution mensuelle -->
+    <article class="chart-card wide">
+        <header class="chart-head">
+            <h2>Évolution mensuelle des dépenses</h2>
+            <div class="controls">
+                <label>
+                    <span>Année</span>
+                    <select (change)="onYearChange($event)">
+                        @for (y of yearOptions(); track y) {
+                        <option [value]="y" [selected]="y === selectedYear()">{{ y }}</option>
+                        }
+                    </select>
+                </label>
+                <label>
+                    <span>Comparer avec</span>
+                    <select (change)="onCompareChange($event)">
+                        <option value="" [selected]="compareYear() === null">Aucune</option>
+                        @for (y of compareOptions(); track y) {
+                        <option [value]="y" [selected]="y === compareYear()">{{ y }}</option>
+                        }
+                    </select>
+                </label>
+            </div>
+        </header>
+
+        @if (yearResource.isLoading()) {
+        <p class="state" role="status">Chargement…</p>
+        } @else if (yearResource.error()) {
+        <p class="state error" role="alert">Impossible de charger l'évolution mensuelle.</p>
+        } @else {
+        <div class="canvas-wrapper">
+            <canvas baseChart type="line" [data]="lineData()" [options]="lineOptions" role="img"
+                [attr.aria-label]="'Évolution mensuelle des dépenses en ' + selectedYear()"></canvas>
+        </div>
+        @if (compareYear() !== null && compareResource.hasValue() && !compareHasData()) {
+        <p class="hint">Aucune dépense enregistrée en {{ compareYear() }}.</p>
+        }
+        }
+    </article>
+
+    <!-- 2. Répartition par catégorie -->
+    <article class="chart-card">
+        <header class="chart-head">
+            <h2>Répartition par catégorie</h2>
+            <span class="muted">{{ currentLabel() }}</span>
+        </header>
+        <div class="canvas-wrapper">
+            <canvas baseChart type="doughnut" [data]="categoryData()" [options]="doughnutOptions" role="img"
+                aria-label="Répartition des dépenses par catégorie"></canvas>
+        </div>
+    </article>
+
+    <!-- 3. Comparaison avec le mois précédent -->
+    <article class="chart-card">
+        <header class="chart-head">
+            <h2>Comparaison avec le mois précédent</h2>
+            <span class="muted">{{ currentLabel() }} vs {{ previousLabel() }}</span>
+        </header>
+        <div class="canvas-wrapper">
+            <canvas baseChart type="bar" [data]="comparisonData()" [options]="barOptions" role="img"
+                [attr.aria-label]="'Comparaison par catégorie entre ' + currentLabel() + ' et ' + previousLabel()"></canvas>
+        </div>
+    </article>
+
+    <!-- 4. Moyens de paiement -->
+    <article class="chart-card">
+        <header class="chart-head">
+            <h2>Moyens de paiement</h2>
+            <span class="muted">{{ currentLabel() }}</span>
+        </header>
+
+        @if (paymentResource.isLoading()) {
+        <p class="state" role="status">Chargement…</p>
+        } @else if (paymentResource.error()) {
+        <p class="state error" role="alert">Impossible de charger les moyens de paiement.</p>
+        } @else if (!hasPaymentData()) {
+        <p class="state">Aucune dépense ce mois-ci.</p>
+        } @else {
+        <div class="canvas-wrapper">
+            <canvas baseChart type="pie" [data]="paymentData()" [options]="pieOptions" role="img"
+                aria-label="Répartition des dépenses par moyen de paiement"></canvas>
+        </div>
+        }
+    </article>
+</section>

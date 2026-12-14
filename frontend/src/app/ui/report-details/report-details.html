@@ -1,0 +1,97 @@
+<article class="stats-page">
+    <a routerLink="/" class="back">← Retour au tableau de bord</a>
+
+    @if (resource.isLoading()) {
+    <div class="state" role="status">Chargement du rapport…</div>
+    } @else if (resource.error()) {
+    <div class="state error" role="alert">
+        <strong>Rapport introuvable.</strong>
+        <p>Il a peut-être expiré : les rapports sont conservés en mémoire côté serveur.</p>
+    </div>
+    } @else if (report(); as r) {
+    <header class="page-header">
+        <div>
+            <h1>Analyse de {{ title() }}</h1>
+            <p class="muted">
+                Comparée à {{ previousTitle() }} · générée le {{ r.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+            </p>
+            @if (r.stats.isPartialMonth) {
+            <p class="muted" role="note">
+                Mois en cours : la comparaison porte sur un mois incomplet.
+            </p>
+            }
+        </div>
+        <button type="button" class="btn-secondary" (click)="openInDashboard()">
+            Voir les dépenses du mois
+        </button>
+    </header>
+
+    <section class="kpis">
+        <div class="kpi accent">
+            <span>Total</span>
+            <strong>{{ r.stats.summary.total | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}</strong>
+            <small>Mois précédent : {{ r.stats.previousTotal | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}</small>
+        </div>
+        <div class="kpi">
+            <span>Évolution</span>
+            <strong [class.up]="(r.stats.totalDeltaPercent ?? 0) > 0"
+                [class.down]="(r.stats.totalDeltaPercent ?? 0) < 0">
+                @if (r.stats.totalDeltaPercent === null) { — } @else { {{ r.stats.totalDeltaPercent | number: '1.1-1' :
+                'fr-FR' }} % }
+            </strong>
+        </div>
+        <div class="kpi">
+            <span>Transactions</span>
+            <strong>{{ r.stats.summary.count }}</strong>
+        </div>
+        <div class="kpi">
+            <span>Dépense moyenne</span>
+            <strong>{{ r.stats.summary.average | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}</strong>
+        </div>
+    </section>
+
+    <app-report-charts [month]="r.month" [stats]="r.stats" />
+
+    @if (r.stats.unusualExpenses.length > 0) {
+    <section class="panel">
+        <h2>Dépenses inhabituelles</h2>
+        <ul class="plain">
+            @for (e of r.stats.unusualExpenses; track e.id) {
+            <li>
+                <strong>{{ e.label }}</strong>
+                <span class="muted">{{ e.category }} · moyenne habituelle {{ e.previousCategoryAverage | currency: 'EUR'
+                    : 'symbol' : '1.2-2' : 'fr-FR' }}</span>
+                <span class="amount">{{ e.amount | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}</span>
+            </li>
+            }
+        </ul>
+    </section>
+    }
+
+    @if (r.categoryCheck.skipped) {
+    <section class="panel">
+        <h2>Catégories à vérifier</h2>
+        <p class="muted">La vérification des catégories n'a pas pu être effectuée.</p>
+    </section>
+    } @else if (r.categoryCheck.inconsistent.length > 0) {
+    <section class="panel">
+        <h2>Catégories à vérifier</h2>
+        <p class="muted">{{ r.categoryCheck.checkedCount }} dépenses analysées. Ce sont des suggestions : rien n'a été
+            modifié.</p>
+        <ul class="plain">
+            @for (c of r.categoryCheck.inconsistent; track c.id) {
+            <li>
+                <strong>{{ c.label }}</strong>
+                <span class="muted">{{ c.currentCategory }} → {{ c.suggestedCategory }}</span>
+            </li>
+            }
+        </ul>
+    </section>
+    }
+
+    <section class="panel">
+        <h2>Rapport</h2>
+        <div class="markdown" [innerHTML]="reportHtml()"></div>
+    </section>
+    }
+</article>

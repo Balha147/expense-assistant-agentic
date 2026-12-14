@@ -1,0 +1,11 @@
+@if (ready()) {
+<div class="expense-card">
+    <a2ui-v09-surface [surfaceId]="surfaceId" />
+</div>
+} @else if (failed()) {
+<div class="expense-card skeleton error" role="alert">
+    Impossible d'afficher les dépenses.
+</div>
+} @else {
+<div class="expense-card skeleton" role="status">Chargement des dépenses…</div>
+}

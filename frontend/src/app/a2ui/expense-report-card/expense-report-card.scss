@@ -1,0 +1,69 @@
+:host {
+    display: block;
+    width: 100%;
+    margin-block: 0.5rem;
+}
+
+.report-card {
+    --ec-surface: #ffffff;
+    --ec-border: #e2e8f0;
+    --ec-muted: #64748b;
+    --ec-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px rgb(15 23 42 / 0.08);
+    --a2ui-card-background: var(--ec-surface);
+
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--ec-border);
+    border-radius: 18px;
+    background: var(--ec-surface);
+    box-shadow: var(--ec-shadow);
+    animation: card-in 240ms ease-out;
+}
+
+.state {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    color: var(--ec-muted);
+    font-size: 0.9rem;
+}
+
+.state strong {
+    color: inherit;
+}
+
+.error {
+    color: #b91c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+    .report-card {
+        --ec-surface: #1e293b;
+        --ec-border: #334155;
+        --ec-muted: #94a3b8;
+        --ec-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+    }
+
+    .error {
+        color: #fca5a5;
+    }
+}
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .report-card {
+        animation: none;
+    }
+}
